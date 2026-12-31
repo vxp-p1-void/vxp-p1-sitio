@@ -2,7 +2,7 @@
    fecha en formato AAAA-MM-DD; tipo: Reseña, Bitácora, Historia, Juego, Música... */
 window.VXP_ENTRADAS = [
 /* vxp:auto */
-
+  { fecha: "2026-12-30", titulo: "Prueba automatica", url: "post-2026-12-30-prueba-automatica.html", tipo: "Historia" },
 /* /vxp:auto */
   { fecha: "2026-12-05", titulo: "El Mejor Peor ADC de Elo Bajo (gameplay)", url: "post-gameplay-ashe.html", tipo: "Bitácora" },
   { fecha: "2026-11-22", titulo: "Estreno en Música: Lack of Chemistry", url: "musica.html", tipo: "Música" },
