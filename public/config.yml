@@ -12,6 +12,7 @@ collections:
     folder: entradas
     create: true
     slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    thumbnail: [imagen, miniatura]
     fields:
       - { label: "PUBLICAR (enciéndelo y presiona Save)", name: publicar, widget: boolean, default: false, required: false }
       - { label: Título, name: title, widget: string }
@@ -28,6 +29,7 @@ collections:
       - { label: Enlace de Steam, name: steam, widget: string, required: false }
       - { label: Mostrar en mis enlaces, name: en_links, widget: boolean, default: false, required: false }
       - { label: Página antigua, name: pagina, widget: hidden }
+      - { label: "Miniatura del video (se llena sola, no la toques)", name: miniatura, widget: image, required: false }
   - name: papelera
     label: Papelera (30 días)
     label_singular: Borrada
