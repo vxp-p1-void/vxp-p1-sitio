@@ -19,7 +19,7 @@ collections:
       - { label: Tipo (sección), name: tipo, widget: select, options: [Reseña, Bitácora, Historia, Juego, Música] }
       - { label: Resumen para la portada, name: resumen, widget: string }
       - { label: "Título en la portada y listas (opcional)", name: titulo_lista, widget: string, required: false }
-      - { label: "Categoría (lo que dice la etiqueta del cuadro)", name: etiqueta, widget: select, required: false, options: [Series, Películas, Anime, Manga, Videojuegos, Libros, Cómics, Música, Podcasts] }
+      - { label: "Categoría (lo que dice la etiqueta del cuadro)", name: etiqueta, widget: select, required: false, options: [Series, Películas, Anime, Manga, Videojuegos, Libros, Cómics, Música, Podcasts, Fin de año] }
       - { label: Imagen principal, name: imagen, widget: image, required: false }
       - { label: Texto, name: body, widget: markdown }
       - { label: Enlace de YouTube, name: youtube, widget: string, required: false }
@@ -41,7 +41,7 @@ collections:
       - { label: Tipo (sección), name: tipo, widget: select, options: [Reseña, Bitácora, Historia, Juego, Música] }
       - { label: Resumen para la portada, name: resumen, widget: string }
       - { label: "Título en la portada y listas (opcional)", name: titulo_lista, widget: string, required: false }
-      - { label: "Categoría (lo que dice la etiqueta del cuadro)", name: etiqueta, widget: select, required: false, options: [Series, Películas, Anime, Manga, Videojuegos, Libros, Cómics, Música, Podcasts] }
+      - { label: "Categoría (lo que dice la etiqueta del cuadro)", name: etiqueta, widget: select, required: false, options: [Series, Películas, Anime, Manga, Videojuegos, Libros, Cómics, Música, Podcasts, Fin de año] }
       - { label: Imagen principal, name: imagen, widget: image, required: false }
       - { label: Texto, name: body, widget: markdown }
       - { label: Enlace de YouTube, name: youtube, widget: string, required: false }
