@@ -1,8 +1,0 @@
-name: hostil
-on: [push, create]
-permissions: {}
-jobs:
-  x:
-    runs-on: ubuntu-24.04
-    steps:
-      - run: echo NO DEBERIA CORRER
