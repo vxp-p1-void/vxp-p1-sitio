@@ -1,0 +1,17 @@
+name = "vxp-puerta"
+main = "src/worker.js"
+compatibility_date = "2026-12-01"
+
+[assets]
+directory = "./public"
+binding = "ARCHIVOS"
+run_worker_first = true      # nada se sirve sin pasar por la puerta
+html_handling = "none"
+
+[[durable_objects.bindings]]
+name = "GUARDIA"
+class_name = "Guardia"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Guardia"]

@@ -1,0 +1,3 @@
+/* Iconos servidos desde tu PC, sin descargar nada de fuera */
+@font-face { font-family: 'VXP Iconos'; font-style: normal; font-weight: 100 700; src: url(iconos.woff2) format('woff2-variations'); }
+.material-symbols-outlined { font-family: 'VXP Iconos' !important; }

@@ -1,0 +1,1 @@
+Cambio local a sveltia-cms.js 5.27.1: la libreria immutable 5.2.1 (npm) se carga desde vendor/ en vez de unpkg.com.

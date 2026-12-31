@@ -1,0 +1,70 @@
+# Editor VXP (puerta en internet)
+backend:
+  name: github
+  repo: vxp-p1-void/vxp-p1-contenido
+  branch: main
+media_folder: media
+public_folder: /media
+collections:
+  - name: entradas
+    label: Entradas
+    label_singular: Entrada
+    folder: entradas
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    fields:
+      - { label: "PUBLICAR (enciéndelo y presiona Save)", name: publicar, widget: boolean, default: false, required: false }
+      - { label: Título, name: title, widget: string }
+      - { label: Fecha, name: date, widget: datetime, format: YYYY-MM-DD, time_format: false }
+      - { label: Tipo (sección), name: tipo, widget: select, options: [Reseña, Bitácora, Historia, Juego, Música] }
+      - { label: Resumen para la portada, name: resumen, widget: string }
+      - { label: "Título en la portada y listas (opcional)", name: titulo_lista, widget: string, required: false }
+      - { label: "Categoría (lo que dice la etiqueta del cuadro)", name: etiqueta, widget: select, required: false, options: [Series, Películas, Anime, Manga, Videojuegos, Libros, Cómics, Música, Podcasts] }
+      - { label: Imagen principal, name: imagen, widget: image, required: false }
+      - { label: Texto, name: body, widget: markdown }
+      - { label: Enlace de YouTube, name: youtube, widget: string, required: false }
+      - { label: PDF, name: pdf, widget: file, required: false, accept: .pdf }
+      - { label: Enlace de Spotify, name: spotify, widget: string, required: false }
+      - { label: Enlace de Steam, name: steam, widget: string, required: false }
+      - { label: Mostrar en mis enlaces, name: en_links, widget: boolean, default: false, required: false }
+      - { label: Página antigua, name: pagina, widget: hidden }
+  - name: papelera
+    label: Papelera (30 días)
+    label_singular: Borrada
+    folder: papelera
+    create: false
+    fields:
+      - { label: "RESTAURAR (enciéndelo y presiona Save; vuelve a Entradas sin publicar)", name: restaurar, widget: boolean, default: false, required: false }
+      - { label: "PUBLICAR (enciéndelo y presiona Save)", name: publicar, widget: boolean, default: false, required: false }
+      - { label: Título, name: title, widget: string }
+      - { label: Fecha, name: date, widget: datetime, format: YYYY-MM-DD, time_format: false }
+      - { label: Tipo (sección), name: tipo, widget: select, options: [Reseña, Bitácora, Historia, Juego, Música] }
+      - { label: Resumen para la portada, name: resumen, widget: string }
+      - { label: "Título en la portada y listas (opcional)", name: titulo_lista, widget: string, required: false }
+      - { label: "Categoría (lo que dice la etiqueta del cuadro)", name: etiqueta, widget: select, required: false, options: [Series, Películas, Anime, Manga, Videojuegos, Libros, Cómics, Música, Podcasts] }
+      - { label: Imagen principal, name: imagen, widget: image, required: false }
+      - { label: Texto, name: body, widget: markdown }
+      - { label: Enlace de YouTube, name: youtube, widget: string, required: false }
+      - { label: PDF, name: pdf, widget: file, required: false, accept: .pdf }
+      - { label: Enlace de Spotify, name: spotify, widget: string, required: false }
+      - { label: Enlace de Steam, name: steam, widget: string, required: false }
+      - { label: Mostrar en mis enlaces, name: en_links, widget: boolean, default: false, required: false }
+      - { label: Página antigua, name: pagina, widget: hidden }
+  - name: ajustes
+    label: Mis enlaces
+    files:
+      - name: enlaces
+        label: Enlaces (link tree)
+        file: datos/enlaces.yml
+        fields:
+          - label: Enlaces
+            name: enlaces
+            widget: list
+            summary: "{{fields.titulo}} — {{fields.url}}"
+            fields:
+              - { label: Título, name: titulo, widget: string }
+              - { label: Dirección, name: url, widget: string }
+              - { label: Nota pequeña, name: nota, widget: string, required: false }
+              - { label: Logo, name: icono, widget: select, default: ninguno, options: [ninguno, spotify, youtube, instagram, x, discord, substack, kofi, steam] }
+              - { label: Destacado, name: destacado, widget: boolean, default: false, required: false }
+              - { label: Visible, name: visible, widget: boolean, default: true, required: false }

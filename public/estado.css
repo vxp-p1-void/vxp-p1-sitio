@@ -1,0 +1,6 @@
+#vxp-estado{position:fixed;z-index:2147483647;width:36px;height:36px;font:14px sans-serif}
+#vxp-estado button{width:36px;height:36px;border-radius:50%;background:#121212;color:#bb86fc;border:1px solid #bb86fc;cursor:grab;touch-action:none;opacity:.75;font-size:18px;padding:0}
+#vxp-estado button:hover{opacity:1}
+#vxp-estado p{position:absolute;width:240px;margin:0;background:#121212;color:#fff;border:1px solid #333;border-radius:8px;padding:10px}
+
+#vxp-salir{cursor:pointer;position:fixed;left:8px;bottom:8px;z-index:2147483647;background:#1e1e1e;color:#bb86fc;border:1px solid #bb86fc;border-radius:8px;padding:6px 10px;font:12px monospace;text-decoration:none}
