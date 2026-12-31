@@ -41,7 +41,7 @@
         if (!runs.length) return di('Todavía no hay ninguna publicación automática.');
         if (runs.some(function (x) { return x.status !== 'completed'; })) return di('⏳ Se está publicando. No vuelvas a publicar; espera.');
         var u = runs[0], cuando = new Date(u.updated_at).toLocaleString('es-MX');
-        di((u.conclusion === 'success' ? '✅ La última publicación terminó bien' : '❌ La última publicación falló') + ' (' + cuando + ').');
+        di((u.conclusion === 'success' ? '✅ Lo último que salió al blog fue' : '❌ La última publicación falló') + ' (' + cuando + '). Si guardaste después y no ves el cambio, avísame.');
       })
       .catch(function () { di('No pude consultar. Espera un minuto antes de reintentar.'); });
   });
