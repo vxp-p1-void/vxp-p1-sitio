@@ -23,12 +23,14 @@ jobs:
           ETIQUETA: ${{ github.event.ref }}
           TIPO_REF: ${{ github.event.ref_type }}
           TIPO_PUSHER: ${{ github.event.pusher_type }}
+          REMITENTE: ${{ github.event.sender.login }}
         run: |
           set -euo pipefail
           printf 'ref_type=%q pusher_type=%q\n' "$TIPO_REF" "$TIPO_PUSHER"
           [[ "$TIPO_REF" == "tag" ]] || { echo "RECHAZADO: no es el borrado de una etiqueta"; exit 1; }
-          # Valor exacto sin confirmar en GitHub: si no coincide, se rechaza (falla cerrado)
-          [[ "$TIPO_PUSHER" == "deploy_key" ]] || { echo "RECHAZADO: la senal no la borro una Deploy Key"; exit 1; }
+          # Observado en GitHub: el borrado con Deploy Key llega como "user" con el dueno como remitente
+          # (aprobado por el dueno el 2026-12-30)
+          [[ "$TIPO_PUSHER" == "user" && "$REMITENTE" == "VXP-WEB" ]] || { echo "RECHAZADO: remitente no permitido"; exit 1; }
           patron='^senal-([0-9a-f]{40})$'
           [[ "$ETIQUETA" =~ $patron ]] || { echo "RECHAZADO: etiqueta con formato incorrecto"; exit 1; }
           SHA="${BASH_REMATCH[1]}"
